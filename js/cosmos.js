@@ -181,7 +181,7 @@ export class Cosmos{
     for(const o of this.sm){o.u.t.value+=dt;o.u.a.value.subVectors(o.m.a,cam);o.u.m.value.subVectors(o.m.m,cam);o.u.b.value.subVectors(o.m.b,cam);o.u.k.value=o.m.leg===cur?1.5:o.m.leg===cur+1?.35:0;o.L.visible=o.u.k.value>0}
     this.du.o.value.set(cam.x%900,cam.y%900,cam.z%900);const sp=vel.length();this.du.v.value.copy(vel).multiplyScalar(clamp(.030,0,120/Math.max(sp,1)));this.du.k.value=smooth(60,900,sp)*.16+(o.dust||0)*.6;this.du.h.value=o.dust||0;
     const be=clamp(sp/9500,0,.55);this.stU.be.value=o.calm?0:be;if(sp>1)this.stU.bv.value.copy(vel).divideScalar(sp);else this.stU.bv.value.set(0,0,1);this.stU.px.value=px;
-    this.syncRocks(cam,T);if(o.at!=null)this.stepProps(dt,T,o.at,px);const d=this.lp.clone().sub(cam).normalize();this.sunDir=d;const f=o.focus||new V();this.sun.target.position.copy(f);this.sun.position.copy(f).addScaledVector(d,40);this.sun.target.updateMatrixWorld();this.sun.color.copy(this.sc);this.sun.intensity=4.6*(o.shade??1);
+    this.syncRocks(cam,T);if(o.at!=null)this.stepProps(dt,T,o.at,px);const d=this.lp.clone().sub(cam).normalize();this.sunDir=d;const f=o.focus||new V();this.sun.target.position.copy(f);this.sun.position.copy(f).addScaledVector(d,40);this.sun.target.updateMatrixWorld();this.sun.color.copy(this.sc);if(o.redden)this.sun.color.lerp(cc1.set('#ff2200'),o.redden);this.sun.intensity=4.6*(o.shade??1);
     for(const h of this.holes||[])h.u.feed.value=.25+.25*Math.sin(this.time*.5)}
   dispose(){this.near.traverse(o=>{if(o.isInstancedMesh)o.dispose()});this.own.forEach(o=>o.dispose?.());this.sun.shadow.map?.dispose()}
 }

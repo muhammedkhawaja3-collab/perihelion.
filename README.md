@@ -6,6 +6,8 @@ A realistic space racing game that runs in your browser. Nothing to install.
 
 ![Menu](preview.jpg)
 
+![Falling into a black hole](shots/fall.jpg)
+
 ## What you do
 1. Hold W to fly the orange arrows from target to target.
 2. Dodge or shoot the asteroids and wrecks in your way, and grab green fuel for your boost.
@@ -21,6 +23,7 @@ A realistic space racing game that runs in your browser. Nothing to install.
 - 10 places, from Earth to the black hole M87*, with a new layout every race
 - Seven rivals who race beside you, fire lasers and talk on the radio
 - Gravity that pulls you in, atmospheres that burn you, spinning stations, freighters, asteroids and wrecks
+- Animations for everything that hits you: gamma-ray bursts, supernovas, magnetars, comets, asteroids that shatter, and falling into a black hole
 - Booster rockets, mass drivers, perigee burns, drafting and wormholes to go faster
 - 14 space events, ranked by energy
 - A ship you build from 28 part slots and 127 options, including the inside of the engine and the cabin
