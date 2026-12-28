@@ -7,26 +7,38 @@ A realistic space racing game that runs in your browser. Nothing to install.
 ![Menu](preview.jpg)
 
 ## What you do
-1. Follow the orange arrows to each target.
-2. Fly close to planets, stars and black holes. The closer you pass, the more speed you gain.
-3. Take the wormhole to the next place. First across the finish wins.
-
-A barrier keeps you on the course, and the ship turns itself round if you go the wrong way.
+1. Hold W to fly the orange arrows from target to target.
+2. Dodge or shoot the asteroids and wrecks in your way, and grab green fuel for your boost.
+3. Skim planets, stars and black holes for speed, but watch their gravity.
+4. Take the wormhole to the next place. First across the finish wins.
 
 | | |
 |---|---|
-| ![Heart of the Galaxy](shots/heart.jpg) | ![The Moon](shots/moon.jpg) |
+| ![Mass driver](shots/heart.jpg) | ![Boosters](shots/moon.jpg) |
 | ![Cockpit](shots/cockpit.jpg) | ![Engine](shots/engine.jpg) |
 
 ## What is in it
 - 10 places, from Earth to the black hole M87*, with a new layout every race
-- 14 space events, ranked by energy, instead of items
+- Seven rivals who race beside you, fire lasers and talk on the radio
+- Gravity that pulls you in, atmospheres that burn you, spinning stations, freighters, asteroids and wrecks
+- Booster rockets, mass drivers, perigee burns, drafting and wormholes to go faster
+- 14 space events, ranked by energy
 - A ship you build from 28 part slots and 127 options, including the inside of the engine and the cabin
-- A cockpit with working switches, 10 crew members and 8 teams
-- A daily run, a ghost of your best time, and online races for up to eight players
+- Championship, Elimination, a daily run, a ghost of your best time, and online races for up to eight players
+- Three goals in every race
 
 ## Controls
-WASD or arrow keys steer, Space boosts, Shift brakes, F points at the target. Gamepads and phones work too. Every feature is explained under How to play.
+| Key | Does |
+|---|---|
+| W / S | Go / brake |
+| A / D | Turn |
+| Up / Down arrows | Climb / dive |
+| Space | Boost |
+| G | Booster rockets, once per place |
+| E or left mouse | Laser |
+| Q | Dodge |
+
+Gamepads and phones work too. Every feature is explained under How to play.
 
 ## Online play
 One player makes a room and sends the invite link. Browsers connect directly to each other through the free PeerJS service. Some school and work networks block this.

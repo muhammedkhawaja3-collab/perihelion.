@@ -20,13 +20,15 @@ export class Net{
     this.onChange()}
   begin(id){this.raceId=id;this.set({p:null,bt:null,en:null})}
   // [ship, stage, x,y,z, vx,vy,vz, q*1000 x4, throttle, gate, flags, finish time]
-  pack(s){return [s.i,s.stage,q1(s.p.x),q1(s.p.y),q1(s.p.z),q1(s.v.x),q1(s.v.y),q1(s.v.z),q1(s.q.x*1000),q1(s.q.y*1000),q1(s.q.z*1000),q1(s.q.w*1000),q1(s.thr,10),s.gate,(s.dead>0?1:0)|(s.boosting>.5?2:0),s.done?q1(s.time,100):0]}
+  pack(s){return [s.i,s.stage,q1(s.p.x),q1(s.p.y),q1(s.p.z),q1(s.v.x),q1(s.v.y),q1(s.v.z),q1(s.q.x*1000),q1(s.q.y*1000),q1(s.q.z*1000),q1(s.q.w*1000),q1(s.thr,10),s.gate,(s.dead>0?1:0)|(s.boosting>.5?2:0),s.done?q1(s.time,100):0,s.shot?s.shot.i:-1,s.shot?s.shot.n:0]}
   push(race){const now=performance.now();if(now-(this.lt||0)<100)return;this.lt=now;const m={rid:this.raceId,p:null,bt:null};for(const s of race.ships){if(s.remote)continue;if(s.human)m.p=this.pack(s);else (m.bt=m.bt||[]).push(this.pack(s))}if(this.isHost)m.en=race.enter.map(e=>e==null?-1:q1(e,100));this.set(m)}
   pull(race){for(const p of this.players){if(p.me||p.raw.rid!==this.raceId||p.raw===this.last.get(p.peer))continue;this.last.set(p.peer,p.raw);const host=p.peer===this.host?.peer;
       // the host's clock for each place wins, so everyone meets the same event at the same moment
       if(host&&Array.isArray(p.raw.en))p.raw.en.slice(0,race.enter.length).forEach((e,i)=>{const t=num(e,-1,1e5,-1);if(t>=0)race.open(i,t)});
       for(const a of [p.raw.p,...(host&&Array.isArray(p.raw.bt)?p.raw.bt.slice(0,8):[])]){if(!Array.isArray(a))continue;const s=race.ships[Math.floor(num(a[0],0,7,-1))];if(!s||!s.remote||(s.peer?s.peer!==p.peer:!host))continue;
         const n=s.net||(s.net={p:new Vector3(),v:new Vector3(),q:new Quaternion(),stage:0,thr:0,age:0});const L=4e5,Vm=2e4;n.stage=Math.floor(num(a[1],0,race.places.length-1));n.p.set(num(a[2],-L,L),num(a[3],-L,L),num(a[4],-L,L));n.v.set(num(a[5],-Vm,Vm),num(a[6],-Vm,Vm),num(a[7],-Vm,Vm));n.q.set(num(a[8],-1e3,1e3),num(a[9],-1e3,1e3),num(a[10],-1e3,1e3),num(a[11],-1e3,1e3,1e3));if(n.q.lengthSq()<1)n.q.set(0,0,0,1);n.q.normalize();n.thr=num(a[12],0,2);n.age=0;
-        s.gate=Math.floor(num(a[13],0,race.places[n.stage].gates.length-1));const f=Math.floor(num(a[14],0,255));s.dead=f&1?1:0;s.boosting=f&2?1:0;const t=num(a[15],0,1e5);if(t&&!s.done){s.done=++race.finishers;s.time=t;race.emit('finish',s)}}}}
+        s.gate=Math.floor(num(a[13],0,race.places[n.stage].gates.length-1));const f=Math.floor(num(a[14],0,255));s.dead=f&1?1:0;s.boosting=f&2?1:0;const t=num(a[15],0,1e5);if(t&&!s.done){s.done=++race.finishers;s.time=t;race.emit('finish',s)}
+        // another player's laser: this computer decides whether its own ship was hit
+        const hit=Math.floor(num(a[17],0,1e6));if(hit>(s.shotSeen??hit)){const me=race.ships[Math.floor(num(a[16],0,7,-1))];if(me&&!me.remote)race.zapped(me,s.name)}s.shotSeen=hit}}}
 }
 export const newCode=()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';return [...Array(5)].map(()=>a[Math.floor(Math.random()*a.length)]).join('')};
